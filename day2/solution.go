@@ -1,14 +1,44 @@
 package main
 
-import "fmt"
+import (
+	"cmp"
+	"fmt"
+	"slices"
+)
 
 func main() {
 	input := `rbvvbgvvvbbgorrbrrgvvbvrbrvbbgobvrbvbboggovvgovorbvvobrrrvgrbbovbvbbvovvgvbbvrgbbobvbrrbogobbobgrbvgbvrrvgvvbvbrovbvboovoovbgbboovoobobobvovogvrobvvvvvvbvrbvbbooroogobrorvobrovovgbvbvbborrrbvrorobvogvvrvbgbbvbrgboobbrgbvbrvbggbogovrvrvrbvbvvvbvogrvbvrvorovbvorobovrvogrvrgbgvvrrbrbvvvbvvovvorrvbvbrvbvogvgvrrggrgrvbgvbbvobrogrbbvrrggobvvvbvvbgbrvgovbbgrbvgrvobvbbbvrgovrvbbvooobrrrrgvvbgooggrvvbvrobvrvbobvbvrorbvoobrbrvvvoooovoggbbborgrgobvgorobvvbvborgvovvrrrgvgvbgobobobvborgrbvovovvvbvgrrbvbggbrvobogovvrvvgvrbvgvobvvbbbrrvrgbvvbovbbgvobvvgbbovrogbogbvgbbbvvvobrbvvbgvvboboggbbrborbbbvbvbobogovvvboovbvbrvovvgbbrroroobobvbgvrgbroogrovbrrrbobvvrobbgogrbrvvbrggvvrogoorvvovbggbovvgvbvrorvbovrvboorbrvbrrborbvovrvbovvvbvbrbrvvgorvbovbvvbgorvvvvbrorvgrovvvrbbbvggobbvobvvbbgbbrbgboogrobrooobbogbgbovovrbvvogrrrvvrbbvvbrovogogobrvgvovbovogbrovbobrobrvvbooovvobbvvgbgboobbrvbbovvbbrvbbbovvbobooovvbobgvvvovvggrvbrbbbvbvbrbogbrgvgovrvbrgvovbrvvvvovovvvvorrbvgogrvbbbrborrvbvvogvv`
 
-	findDistance("roygbv")
-	findDistance("vbgyor")
-	findDistance("vvvvvv")
-	findDistance(input)
+	// findDistance("roygbv")
+	// findDistance("vbgyor")
+	// findDistance("vvvvvv")
+	// findDistance(input)
+	sortedProgram("rybryb")
+	sortedProgram("vrvbvg")
+	sortedProgram("groovyyoyo")
+	sortedProgram("roygbvroygbvroygbv")
+	sortedProgram(input)
+}
+
+func customSortString(s string) string {
+	order := "rvbgyo"
+	rank := make(map[rune]int)
+	for i, char := range order {
+		rank[char] = i
+	}
+
+	res := []rune(s)
+	slices.SortFunc(res, func(a, b rune) int {
+		return cmp.Compare(rank[a], rank[b])
+	})
+
+	return string(res)
+}
+
+func sortedProgram(program string) {
+	css := customSortString(program)
+	fmt.Println(program, css)
+	findDistance(css)
 }
 
 func findDistance(program string) {
