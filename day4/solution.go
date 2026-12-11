@@ -36,6 +36,7 @@ func main() {
 
 	// fmt.Println(checkMatching([]rune("rgo"), []rune("??o???r???g")))
 
+	// grid := readInputFile("puzzle_input.txt")
 	grid := readInputFile("puzzle_input_part2.txt")
 
 	for _, row := range grid {
